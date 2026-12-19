@@ -13,7 +13,9 @@ describe("maskProxy", () => {
 
     it("masks long password", () => {
         assert.equal(
-            maskProxy("http://user-example:example-only_country-xx_session-00000000_lifetime-1h@proxy.example.com:12321"),
+            maskProxy(
+                "http://user-example:example-only_country-xx_session-00000000_lifetime-1h@proxy.example.com:12321",
+            ),
             "http://user-example:***@proxy.example.com:12321",
         );
     });

@@ -1,6 +1,8 @@
-# javis-zalo
+# aimasa-zalo
 
-Zalo command-line tool and MCP server maintained for [Javis OS](https://github.com/blogminhquy/javis-os).
+Zalo command-line tool and MCP server used by AIMASA OS. It is
+[javis-zalo](https://github.com/blogminhquy/javis-zalo) 1.16.0 by blogminhquy (MIT), made for
+[Javis OS](https://github.com/blogminhquy/javis-os), with the few changes listed in [NOTICE.md](NOTICE.md).
 It signs into a personal Zalo account by QR code, then reads and sends messages, manages groups,
 notes, reminders and polls, either from the terminal or through the Model Context Protocol.
 
@@ -14,16 +16,17 @@ Needs Node.js 20 or newer. Each release is a git tag, installed straight from Gi
 account, no Git on the machine):
 
 ```bash
-npm install -g https://codeload.github.com/blogminhquy/javis-zalo/tar.gz/refs/tags/v1.2.0
+npm install -g https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.1
 ```
 
 Or run once without installing:
 
 ```bash
-npx -y https://codeload.github.com/blogminhquy/javis-zalo/tar.gz/refs/tags/v1.2.0 --help
+npx -y https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.1 --help
 ```
 
-The command is `javis-zalo`. The older name `zalo-agent` is kept as an alias.
+The command is `javis-zalo`, the name the code and its messages use. `aimasa-zalo` (the package name)
+and the older `zalo-agent` run the same program.
 
 ## Quick start
 

@@ -406,7 +406,7 @@ export function registerOAInitCommand(oaCommand, program) {
                     if (!agentMode) {
                         info("Deploy on your server:");
                         console.log(
-                            "    npm install -g https://codeload.github.com/blogminhquy/javis-zalo/tar.gz/refs/heads/main",
+                            "    npm install -g https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/heads/main",
                         );
                         console.log("    javis-zalo oa setup <access-token>");
                         console.log("    javis-zalo oa listen -p 3000 -s <secret>\n");
