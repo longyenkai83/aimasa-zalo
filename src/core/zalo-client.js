@@ -5,6 +5,7 @@
 
 import fs from "fs";
 import { Zalo, LoginQRCallbackEventType } from "zca-js";
+import { withLongQrWait } from "./qr-wait.js";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { ProxyAgent } from "undici";
 import { getActive } from "./accounts.js";
@@ -168,16 +169,20 @@ export async function loginWithCredentials(creds, proxyUrl = null) {
  * Login via QR code with optional proxy.
  * @param {string|null} proxyUrl
  * @param {function} onQrGenerated - callback(qrData) when QR is ready
+ * @param {function} onQrScanned - callback() when the phone has scanned it and still has to confirm
  * @returns {object} - {api, ownId}
  */
-export async function loginWithQR(proxyUrl = null, onQrGenerated = null) {
+export async function loginWithQR(proxyUrl = null, onQrGenerated = null, onQrScanned = null) {
     const zalo = createZalo(proxyUrl);
 
-    const api = await zalo.loginQR(null, (event) => {
-        if (event.type === LoginQRCallbackEventType.QRCodeGenerated && onQrGenerated) {
-            onQrGenerated(event);
-        }
-    });
+    const api = await withLongQrWait(() =>
+        zalo.loginQR(null, (event) => {
+            if (event.type === LoginQRCallbackEventType.QRCodeGenerated && onQrGenerated) {
+                onQrGenerated(event);
+            }
+            if (event.type === LoginQRCallbackEventType.QRCodeScanned && onQrScanned) onQrScanned();
+        }),
+    );
 
     const ownId = api.getOwnId?.() || null;
     setSession(api, ownId);

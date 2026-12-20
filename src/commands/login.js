@@ -62,14 +62,21 @@ export function registerLoginCommands(program) {
 
             let qrServer = null;
             try {
-                const { ownId } = await loginWithQR(opts.proxy, (event) => {
-                    displayQR(event);
+                const { ownId } = await loginWithQR(
+                    opts.proxy,
+                    (event) => {
+                        displayQR(event);
 
-                    // Always start HTTP server for QR scanning (no flag needed)
-                    if (!qrServer) {
-                        qrServer = startQrServer(getQRPath(), opts.qrPort || 18927);
-                    }
-                });
+                        // Always start HTTP server for QR scanning (no flag needed)
+                        if (!qrServer) {
+                            qrServer = startQrServer(getQRPath(), opts.qrPort || 18927);
+                        }
+                    },
+                    () => {
+                        if (jsonMode) console.log(JSON.stringify({ event: "scanned" }));
+                        else info("Scanned. Confirm the sign-in on your phone.");
+                    },
+                );
 
                 // Fetch display name from Zalo profile
                 let displayName = opts.name || "";
