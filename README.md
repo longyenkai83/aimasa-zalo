@@ -16,13 +16,13 @@ Needs Node.js 20 or newer. Each release is a git tag, installed straight from Gi
 account, no Git on the machine):
 
 ```bash
-npm install -g https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.1
+npm install -g https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.2
 ```
 
 Or run once without installing:
 
 ```bash
-npx -y https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.1 --help
+npx -y https://codeload.github.com/longyenkai83/aimasa-zalo/tar.gz/refs/tags/v1.16.0-aimasa.2 --help
 ```
 
 The command is `javis-zalo`, the name the code and its messages use. `aimasa-zalo` (the package name)

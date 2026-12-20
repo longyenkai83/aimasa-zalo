@@ -19,9 +19,12 @@ replaced by a made-up one. What was changed after it:
   installs exactly those versions. npm does not read this file when the package is installed from
   a tag tarball URL, so `package.json` now names the exact version of each of the nine direct
   dependencies. Their own dependencies can still resolve to newer versions, as in the original;
-- the automatic release workflow was removed.
+- the automatic release workflow was removed;
+- since `v1.16.0-aimasa.2`, the QR sign-in waits as long as Zalo keeps a code alive (zca-js stops
+  after 100 seconds, see `src/core/qr-wait.js`), and `login --json` prints `{"event":"scanned"}`
+  when the phone has read the code.
 
-The program itself (everything under `src/` except that one install line) is the original code.
+The rest of the program (everything else under `src/`) is the original code.
 The version in `package.json` stays `1.16.0`; releases of this repository are tagged
 `v1.16.0-aimasa.N`.
 
